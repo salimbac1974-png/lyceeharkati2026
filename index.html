@@ -2689,7 +2689,7 @@
   <div id="live-booking-popup-host" class="no-print fixed top-20 left-5 z-[65] flex flex-col gap-3 max-w-md w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <!-- بيانات مدمجة لنسخة النشر (تُحدّث تلقائياً عند التصدير) -->
-  <script id="embedded-platform-data" type="application/json">{"deployVersion": "5.29", "exportedAt": 1765995180000, "settings": {"schoolName": "ثانوية الشهيد رزازقة حركاتي - مسعد", "directorate": "مديرية التربية لولاية الجلفة", "academicYear": "2026 / 2027", "schoolStartDate": "2026-09-21", "showTeacherProgressions": true, "showTeacherRequests": true, "requestsModeBannerText": "", "stopDateMode": "fixed", "adminStopDate": "2026-12-03", "expectedWeeksMode": "fixed", "adminExpectedWeeks": 9, "holidayWeeks": 0, "termRefDate": "", "levelExpectedWeeks": {"أولى": "", "الثانية": "", "الثالثة": ""}, "adminPin": "1234", "accessMode": "unified_code", "teacherCode": "2026", "publicUrl": "", "sheetsUrl": "", "sheetsAutoSync": true, "sheetsSyncConfig": true, "globalNoticeText": "", "globalNoticeType": "info", "globalNoticeDate": "", "approvedTeachers": [], "settingsUpdatedAt": 1765995180000}, "progressions": {}}</script>
+  <script id="embedded-platform-data" type="application/json">{"deployVersion": "5.29", "exportedAt": 1765996000000, "settings": {"schoolName": "ثانوية الشهيد رزازقة حركاتي - مسعد", "directorate": "مديرية التربية لولاية الجلفة", "academicYear": "2026 / 2027", "schoolStartDate": "2026-09-21", "showTeacherProgressions": true, "showTeacherRequests": true, "requestsModeBannerText": "", "stopDateMode": "fixed", "adminStopDate": "2026-12-03", "expectedWeeksMode": "fixed", "adminExpectedWeeks": 9, "holidayWeeks": 0, "termRefDate": "", "levelExpectedWeeks": {"أولى": "", "الثانية": "", "الثالثة": ""}, "adminPin": "1234", "accessMode": "unified_code", "teacherCode": "2026", "publicUrl": "", "sheetsUrl": "", "sheetsAutoSync": true, "sheetsSyncConfig": true, "globalNoticeText": "", "globalNoticeType": "info", "globalNoticeDate": "", "approvedTeachers": [], "settingsUpdatedAt": 1765996000000}, "progressions": {}}</script>
 
   <script>
     (function () {
@@ -6981,7 +6981,10 @@ function doPost(e) {
           `);
         }
 
-        const globalText = typeof state.settings.globalNoticeText === 'string' ? state.settings.globalNoticeText.trim() : '';
+        const isRequestsOnlyActive = !isTeacherProgressionsEnabled() && isTeacherRequestsEnabled();
+        const globalText = (typeof state.settings.globalNoticeText === 'string' && !isRequestsOnlyActive)
+          ? state.settings.globalNoticeText.trim()
+          : '';
         if (globalText) {
           const meta = getNoticeMeta(state.settings.globalNoticeType);
           const dateBadge = state.settings.globalNoticeDate
