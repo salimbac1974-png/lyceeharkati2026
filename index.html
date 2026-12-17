@@ -1668,6 +1668,30 @@
                 <label for="set-school-name" class="block text-xs font-extrabold text-slate-700 mb-1">اسم المؤسسة</label>
                 <input id="set-school-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:border-emerald-600" />
               </div>
+              <div class="md:col-span-2 lg:col-span-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div id="set-school-logo-preview" class="w-12 h-12 rounded-2xl bg-white border border-emerald-300 shadow-sm flex items-center justify-center overflow-hidden shrink-0"></div>
+                  <div>
+                    <div class="text-xs font-black text-emerald-950">شعار / صورة المؤسسة في بوابة الدخول والشريط العلوي</div>
+                    <div class="text-[11px] text-emerald-800 font-semibold">تُعدّل وتُضغط تلقائياً من منصة الإدارة وتُحفظ مع الإعدادات ونسخة النشر <code>index.html</code>.</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-image"></i>
+                    <span>اختيار / تعديل الصورة</span>
+                    <input id="set-school-logo-input" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <button type="button" data-action="reset-school-logo-default" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold transition flex items-center gap-1" title="استعادة شعار المؤسسة الافتراضي">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>الافتراضي</span>
+                  </button>
+                  <button type="button" id="btn-clear-school-logo" data-action="clear-school-logo" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition flex items-center gap-1" title="إزالة الصورة والعودة للأيقونة">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>إزالة</span>
+                  </button>
+                </div>
+              </div>
               <div>
                 <label for="set-directorate" class="block text-xs font-extrabold text-slate-700 mb-1">مديرية التربية</label>
                 <input id="set-directorate" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:border-emerald-600" />
@@ -2689,7 +2713,7 @@
   <div id="live-booking-popup-host" class="no-print fixed top-20 left-5 z-[65] flex flex-col gap-3 max-w-md w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <!-- بيانات مدمجة لنسخة النشر (تُحدّث تلقائياً عند التصدير) -->
-  <script id="embedded-platform-data" type="application/json">{"deployVersion": "5.29", "exportedAt": 1765996000000, "settings": {"schoolName": "ثانوية الشهيد رزازقة حركاتي - مسعد", "directorate": "مديرية التربية لولاية الجلفة", "academicYear": "2026 / 2027", "schoolStartDate": "2026-09-21", "showTeacherProgressions": true, "showTeacherRequests": true, "requestsModeBannerText": "", "stopDateMode": "fixed", "adminStopDate": "2026-12-03", "expectedWeeksMode": "fixed", "adminExpectedWeeks": 9, "holidayWeeks": 0, "termRefDate": "", "levelExpectedWeeks": {"أولى": "", "الثانية": "", "الثالثة": ""}, "adminPin": "1234", "accessMode": "unified_code", "teacherCode": "2026", "publicUrl": "", "sheetsUrl": "", "sheetsAutoSync": true, "sheetsSyncConfig": true, "globalNoticeText": "", "globalNoticeType": "info", "globalNoticeDate": "", "approvedTeachers": [], "settingsUpdatedAt": 1765996000000}, "progressions": {}}</script>
+  <script id="embedded-platform-data" type="application/json">{"deployVersion": "5.29", "exportedAt": 1765997200000, "settings": {"schoolName": "ثانوية الشهيد رزازقة حركاتي - مسعد", "schoolLogo": "data:image/jpeg;base64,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", "directorate": "مديرية التربية لولاية الجلفة", "academicYear": "2026 / 2027", "schoolStartDate": "2026-09-21", "showTeacherProgressions": true, "showTeacherRequests": true, "requestsModeBannerText": "", "stopDateMode": "fixed", "adminStopDate": "2026-12-03", "expectedWeeksMode": "fixed", "adminExpectedWeeks": 9, "holidayWeeks": 0, "termRefDate": "", "levelExpectedWeeks": {"أولى": "", "الثانية": "", "الثالثة": ""}, "adminPin": "1234", "accessMode": "unified_code", "teacherCode": "2026", "publicUrl": "", "sheetsUrl": "", "sheetsAutoSync": true, "sheetsSyncConfig": true, "globalNoticeText": "", "globalNoticeType": "info", "globalNoticeDate": "", "approvedTeachers": [], "settingsUpdatedAt": 1765997200000}, "progressions": {}}</script>
 
   <script>
     (function () {
@@ -2796,8 +2820,11 @@
         rejected: { label: 'يتطلب استكمال / مرفوض', icon: 'fa-circle-exclamation', badgeCls: 'bg-rose-100 text-rose-800 border-rose-300' }
       };
 
+      const DEFAULT_SCHOOL_LOGO = 'data:image/jpeg;base64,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';
+
       const DEFAULT_SETTINGS = {
         schoolName: 'ثانوية الشهيد رزازقة حركاتي - مسعد',
+        schoolLogo: DEFAULT_SCHOOL_LOGO,
         directorate: 'مديرية التربية لولاية الجلفة',
         academicYear: '2026 / 2027',
         schoolStartDate: '2026-09-21',
@@ -4766,6 +4793,58 @@
         });
       }
 
+      function getSchoolLogoSrc() {
+        return typeof state.settings.schoolLogo === 'string' ? state.settings.schoolLogo.trim() : '';
+      }
+
+      function updateSchoolLogoPreviewUI() {
+        const box = $('set-school-logo-preview');
+        const clrBtn = $('btn-clear-school-logo');
+        const src = getSchoolLogoSrc();
+        if (box) {
+          if (src) {
+            box.innerHTML = `<img src="${escHtml(src)}" alt="شعار المؤسسة" class="w-full h-full object-contain p-0.5" />`;
+          } else {
+            box.innerHTML = `<i class="fa-solid fa-school-lock text-emerald-700 text-lg"></i>`;
+          }
+        }
+        if (clrBtn) {
+          clrBtn.classList.toggle('hidden', !src);
+        }
+      }
+
+      function renderSchoolLogoTargets(isRequestsOnlyTheme, useRequestsShellTheme) {
+        const logoSrc = getSchoolLogoSrc();
+        const gateLogoBox = $('gate-logo-box');
+        const gateLogoIcon = $('gate-logo-icon');
+        if (gateLogoBox) {
+          if (logoSrc) {
+            gateLogoBox.className = 'w-16 h-16 mx-auto mb-3 rounded-2xl bg-white/95 border-2 border-emerald-300/70 shadow-lg flex items-center justify-center overflow-hidden p-1 transition-all duration-300';
+            gateLogoBox.innerHTML = `<img src="${escHtml(logoSrc)}" alt="شعار المؤسسة" class="w-full h-full object-contain rounded-xl" />`;
+          } else {
+            gateLogoBox.className = 'w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-2xl shadow-inner transition-colors duration-300 ' + (!isRequestsOnlyTheme ? 'text-emerald-300' : 'text-indigo-200');
+            gateLogoBox.innerHTML = `<i id="gate-logo-icon" class="${isRequestsOnlyTheme ? 'fa-solid fa-envelope-open-text' : 'fa-solid fa-school-lock'}"></i>`;
+          }
+        } else if (gateLogoIcon) {
+          gateLogoIcon.className = isRequestsOnlyTheme ? 'fa-solid fa-envelope-open-text' : 'fa-solid fa-school-lock';
+        }
+
+        const hdrLogoBox = $('hdr-logo-box');
+        const hdrLogoIcon = $('hdr-logo-icon');
+        if (hdrLogoBox) {
+          if (logoSrc) {
+            hdrLogoBox.className = 'w-11 h-11 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden p-0.5 shrink-0 transition-all duration-300';
+            hdrLogoBox.innerHTML = `<img src="${escHtml(logoSrc)}" alt="شعار المؤسسة" class="w-full h-full object-contain rounded-xl" />`;
+          } else {
+            hdrLogoBox.className = 'w-11 h-11 rounded-2xl text-white flex items-center justify-center text-lg shadow-md transition-colors duration-300 bg-gradient-to-br ' + (!useRequestsShellTheme ? 'from-emerald-600 to-teal-700' : 'from-indigo-600 to-violet-700');
+            hdrLogoBox.innerHTML = `<i id="hdr-logo-icon" class="${useRequestsShellTheme ? 'fa-solid fa-envelope-open-text' : 'fa-solid fa-layer-group'}"></i>`;
+          }
+        } else if (hdrLogoIcon) {
+          hdrLogoIcon.className = useRequestsShellTheme ? 'fa-solid fa-envelope-open-text' : 'fa-solid fa-layer-group';
+        }
+        updateSchoolLogoPreviewUI();
+      }
+
       function updateNewTeacherPhotoPreview() {
         const box = $('new-teacher-photo-preview');
         const clearBtn = $('btn-clear-new-photo');
@@ -5917,13 +5996,7 @@ function doPost(e) {
           gateHdr.classList.toggle('from-indigo-900', isRequestsOnlyTheme);
           gateHdr.classList.toggle('via-violet-900', isRequestsOnlyTheme);
         }
-        if (gateLogoBox) {
-          gateLogoBox.classList.toggle('text-emerald-300', !isRequestsOnlyTheme);
-          gateLogoBox.classList.toggle('text-indigo-200', isRequestsOnlyTheme);
-        }
-        if (gateLogoIcon) {
-          gateLogoIcon.className = isRequestsOnlyTheme ? 'fa-solid fa-envelope-open-text' : 'fa-solid fa-school-lock';
-        }
+        renderSchoolLogoTargets(isRequestsOnlyTheme, !isRequestsOnlyTheme);
 
         if (state.gateTab === 'admin') {
           tabAdmin?.classList.add('bg-slate-900', 'text-white', 'shadow');
@@ -10391,15 +10464,7 @@ function doPost(e) {
         const hdrUserPill = $('hdr-user-pill');
         const navBtnTeacher = $('nav-btn-teacher');
 
-        if (hdrLogoBox) {
-          hdrLogoBox.classList.toggle('from-emerald-600', !useRequestsShellTheme);
-          hdrLogoBox.classList.toggle('to-teal-700', !useRequestsShellTheme);
-          hdrLogoBox.classList.toggle('from-indigo-600', useRequestsShellTheme);
-          hdrLogoBox.classList.toggle('to-violet-700', useRequestsShellTheme);
-        }
-        if (hdrLogoIcon) {
-          hdrLogoIcon.className = useRequestsShellTheme ? 'fa-solid fa-envelope-open-text' : 'fa-solid fa-layer-group';
-        }
+        renderSchoolLogoTargets(!progEnabled && reqEnabled, useRequestsShellTheme);
         if (hdrUserPill) {
           hdrUserPill.classList.toggle('bg-emerald-50', !useRequestsShellTheme);
           hdrUserPill.classList.toggle('border-emerald-200', !useRequestsShellTheme);
@@ -13370,6 +13435,7 @@ function doPost(e) {
           case 'save-settings': {
             const patch = {
               schoolName: ($('set-school-name')?.value || '').trim() || DEFAULT_SETTINGS.schoolName,
+              schoolLogo: typeof state.settings.schoolLogo === 'string' ? state.settings.schoolLogo : DEFAULT_SCHOOL_LOGO,
               directorate: ($('set-directorate')?.value || '').trim() || DEFAULT_SETTINGS.directorate,
               academicYear: ($('set-year')?.value || '').trim() || DEFAULT_SETTINGS.academicYear,
               schoolStartDate: $('set-start-date')?.value || DEFAULT_SETTINGS.schoolStartDate,
@@ -13394,6 +13460,18 @@ function doPost(e) {
             persistSettings(patch);
             initSheetsSync({ skipImmediatePull: true });
             showToast('تم حفظ الإعدادات وتطبيقها فوراً.', 'success');
+            break;
+          }
+
+          case 'reset-school-logo-default': {
+            persistSettings({ schoolLogo: DEFAULT_SCHOOL_LOGO });
+            showToast('تمت استعادة شعار المؤسسة الافتراضي.', 'success');
+            break;
+          }
+
+          case 'clear-school-logo': {
+            persistSettings({ schoolLogo: '' });
+            showToast('تمت إزالة صورة الشعار.', 'info');
             break;
           }
 
@@ -14214,6 +14292,19 @@ function doPost(e) {
 
         $('new-app-teacher-name')?.addEventListener('input', () => {
           if (!state.newTeacherPhoto) updateNewTeacherPhotoPreview();
+        });
+
+        $('set-school-logo-input')?.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          try {
+            const { dataUrl, approxKb } = await compressTeacherPhoto(file, 160, 0.85);
+            persistSettings({ schoolLogo: dataUrl });
+            showToast(`تم تحديث صورة المؤسسة بنجاح (~${approxKb} ك.ب).`, 'success');
+          } catch (err) {
+            showToast('يرجى اختيار ملف صورة صالح (JPG / PNG).', 'error');
+          }
         });
 
         $('new-app-teacher-photo')?.addEventListener('change', async (e) => {
